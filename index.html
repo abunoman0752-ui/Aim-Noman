@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim Noman</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ background:linear-gradient(135deg,#102c27,#101827);
+ border-bottom:1px solid #263c3b;
+}
+.logo{font-size:27px;font-weight:bold;color:#38e6a0}
+header p{color:#a9b8c8;font-size:13px}
+main{padding:18px;max-width:600px;margin:auto}
+.card{
+ background:#121c2c;border:1px solid #26364b;
+ padding:18px;border-radius:15px;margin-bottom:15px;
+}
+h2{font-size:19px}
+button{
+ background:#12bd80;color:#071b16;border:0;
+ border-radius:10px;padding:13px 18px;
+ font-weight:bold;font-size:15px;cursor:pointer;
+}
+.board{
+ width:100%;aspect-ratio:1;
+ background:#d7a66d;border:12px solid #754523;
+ border-radius:12px;position:relative;
+ overflow:hidden;
+}
+.pocket{
+ position:absolute;width:9%;aspect-ratio:1;
+ background:#17120d;border-radius:50%;
+}
+.p1{top:0;left:0}.p2{top:0;right:0}
+.p3{bottom:0;left:0}.p4{bottom:0;right:0}
+.center{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:38%;aspect-ratio:1;
+ border:3px solid #984b28;border-radius:50%;
+}
+.coin{
+ position:absolute;width:8%;aspect-ratio:1;
+ border-radius:50%;border:2px solid #fff;
+ box-shadow:0 2px 5px #555;
+}
+.white{background:#f8eee0}
+.black{background:#242424}
+.red{background:#ed3333}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{width:100%;font-size:13px}
+footer{text-align:center;color:#718096;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎯 AIM NOMAN</div>
+ <p>Carrom Practice & Guide App</p>
+</header>
+
+<main>
+ <div class="card">
+  <h2>Welcome to Aim Noman</h2>
+  <p>Improve your carrom skills with daily practice.</p>
+ </div>
+
+ <div class="card">
+  <h2>🎮 Carrom Practice Board</h2>
+  <p>কয়েনের অবস্থান অনুশীলন করো।</p>
+  <div class="board" id="board">
+   <div class="pocket p1"></div>
+   <div class="pocket p2"></div>
+   <div class="pocket p3"></div>
+   <div class="pocket p4"></div>
+   <div class="center"></div>
+   <div class="coin red" style="top:46%;left:46%"></div>
+   <div class="coin white" style="top:34%;left:40%"></div>
+   <div class="coin black" style="top:55%;left:55%"></div>
+   <div class="coin white" style="top:57%;left:35%"></div>
+   <div class="coin black" style="top:35%;left:58%"></div>
+  </div>
+  <p>কয়েন সরাতে বোর্ডে টাচ করো।</p>
+  <button onclick="resetBoard()">Reset Board</button>
+ </div>
+
+ <div class="card">
+  <h2>📚 Practice & Learning</h2>
+  <div class="menu">
+   <button onclick="showTip('Aim practice: লক্ষ্য ঠিক করে ধীরে স্ট্রাইকার চালানোর অনুশীলন করো।')">🎯 Aim Practice</button>
+   <button onclick="showTip('Striker control: স্ট্রাইকারের গতি ও দিক নিয়ন্ত্রণ করো।')">⚡ Striker Control</button>
+   <button onclick="showTip('Bank shot: বোর্ডের দেয়ালে লাগিয়ে কয়েন পকেটে ফেলার অনুশীলন করো।')">🏆 Bank Shot</button>
+   <button onclick="showTip('Daily practice: প্রতিদিন অন্তত ১৫ মিনিট অনুশীলন করো।')">📖 Daily Tips</button>
+  </div>
+  <p id="tip">অনুশীলনের জন্য একটি অপশন নির্বাচন করো।</p>
+ </div>
+
+ <div class="card">
+  <h2>⭐ About Aim Noman</h2>
+  <p>Practice smart. Play better. Become a Carrom Champion!</p>
+ </div>
+</main>
+
+<footer>© 2027 Aim Noman | All Rights Reserved</footer>
+
+<script>
+function showTip(message){
+ document.getElementById('tip').innerText=message;
+}
+function resetBoard(){
+ location.reload();
+}
+</script>
+</body>
+</html>
