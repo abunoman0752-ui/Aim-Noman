@@ -3,119 +3,182 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aim Noman</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aim Noman - Carrom Assistant</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d18;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 18px;
- background:linear-gradient(135deg,#102c27,#101827);
- border-bottom:1px solid #263c3b;
-}
-.logo{font-size:27px;font-weight:bold;color:#38e6a0}
-header p{color:#a9b8c8;font-size:13px}
-main{padding:18px;max-width:600px;margin:auto}
-.card{
- background:#121c2c;border:1px solid #26364b;
- padding:18px;border-radius:15px;margin-bottom:15px;
-}
-h2{font-size:19px}
-button{
- background:#12bd80;color:#071b16;border:0;
- border-radius:10px;padding:13px 18px;
- font-weight:bold;font-size:15px;cursor:pointer;
-}
-.board{
- width:100%;aspect-ratio:1;
- background:#d7a66d;border:12px solid #754523;
- border-radius:12px;position:relative;
- overflow:hidden;
-}
-.pocket{
- position:absolute;width:9%;aspect-ratio:1;
- background:#17120d;border-radius:50%;
-}
-.p1{top:0;left:0}.p2{top:0;right:0}
-.p3{bottom:0;left:0}.p4{bottom:0;right:0}
-.center{
- position:absolute;top:50%;left:50%;
- transform:translate(-50%,-50%);
- width:38%;aspect-ratio:1;
- border:3px solid #984b28;border-radius:50%;
-}
-.coin{
- position:absolute;width:8%;aspect-ratio:1;
- border-radius:50%;border:2px solid #fff;
- box-shadow:0 2px 5px #555;
-}
-.white{background:#f8eee0}
-.black{background:#242424}
-.red{background:#ed3333}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{width:100%;font-size:13px}
-footer{text-align:center;color:#718096;padding:20px;font-size:12px}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:linear-gradient(130deg,#073b32,#111b30)}
+.logo{font-size:27px;font-weight:bold;color:#39e6a5}
+header p{color:#bdcbd5}
+main{max-width:600px;margin:auto;padding:16px}
+.card{background:#142033;border:1px solid #30415a;border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:20px}
+button,.upload{background:#16c78b;color:#071b15;border:0;border-radius:10px;padding:13px;font-weight:bold;font-size:14px;cursor:pointer}
+button{margin:4px}
+.upload{display:inline-block}
+input{display:none}
+#preview{width:100%;display:block;touch-action:pan-y}
+.canvasbox{position:relative;width:100%;overflow:hidden;border-radius:10px;background:#080d18}
+canvas{width:100%;height:auto;display:block;touch-action:pan-y}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.secondary{background:#26364c;color:white}
+#result{line-height:1.8;color:#d6e7f5}
+.note{font-size:13px;color:#aab9ca;line-height:1.6}
+footer{text-align:center;color:#8796a8;padding:20px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">🎯 AIM NOMAN</div>
- <p>Carrom Practice & Guide App</p>
+ <p>Carrom Pool Aim Assistant</p>
 </header>
 
 <main>
- <div class="card">
-  <h2>Welcome to Aim Noman</h2>
-  <p>Improve your carrom skills with daily practice.</p>
- </div>
+<div class="card">
+ <h2>🎮 Screenshot Aim Analyzer</h2>
+ <p>Carrom Pool গেমের বোর্ডের স্ক্রিনশট আপলোড করো।</p>
+ <label class="upload">
+  📷 Upload Screenshot
+  <input type="file" id="file" accept="image/*">
+ </label>
+ <p class="note">নিজের ফোন থেকে Carrom Pool-এর স্ক্রিনশট নির্বাচন করো।</p>
+</div>
 
- <div class="card">
-  <h2>🎮 Carrom Practice Board</h2>
-  <p>কয়েনের অবস্থান অনুশীলন করো।</p>
-  <div class="board" id="board">
-   <div class="pocket p1"></div>
-   <div class="pocket p2"></div>
-   <div class="pocket p3"></div>
-   <div class="pocket p4"></div>
-   <div class="center"></div>
-   <div class="coin red" style="top:46%;left:46%"></div>
-   <div class="coin white" style="top:34%;left:40%"></div>
-   <div class="coin black" style="top:55%;left:55%"></div>
-   <div class="coin white" style="top:57%;left:35%"></div>
-   <div class="coin black" style="top:35%;left:58%"></div>
-  </div>
-  <p>কয়েন সরাতে বোর্ডে টাচ করো।</p>
-  <button onclick="resetBoard()">Reset Board</button>
+<div class="card">
+ <h2>🎯 Select Your Shot</h2>
+ <p class="note">
+  ১. প্রথমে Striker-এর মাঝখানে টাচ করো।<br>
+  ২. এরপর যে Coin মারতে চাও তার মাঝখানে টাচ করো।<br>
+  ৩. শটের দিক ও কোণ দেখতে পাবে।
+ </p>
+ <div class="canvasbox">
+  <canvas id="board"></canvas>
  </div>
+ <div class="actions">
+  <button onclick="resetPoints()" class="secondary">Reset Points</button>
+  <button onclick="clearAll()" class="secondary">Clear Image</button>
+ </div>
+ <div id="result">প্রথমে একটি স্ক্রিনশট আপলোড করো।</div>
+</div>
 
- <div class="card">
-  <h2>📚 Practice & Learning</h2>
-  <div class="menu">
-   <button onclick="showTip('Aim practice: লক্ষ্য ঠিক করে ধীরে স্ট্রাইকার চালানোর অনুশীলন করো।')">🎯 Aim Practice</button>
-   <button onclick="showTip('Striker control: স্ট্রাইকারের গতি ও দিক নিয়ন্ত্রণ করো।')">⚡ Striker Control</button>
-   <button onclick="showTip('Bank shot: বোর্ডের দেয়ালে লাগিয়ে কয়েন পকেটে ফেলার অনুশীলন করো।')">🏆 Bank Shot</button>
-   <button onclick="showTip('Daily practice: প্রতিদিন অন্তত ১৫ মিনিট অনুশীলন করো।')">📖 Daily Tips</button>
-  </div>
-  <p id="tip">অনুশীলনের জন্য একটি অপশন নির্বাচন করো।</p>
- </div>
+<div class="card">
+ <h2>📐 Shot Information</h2>
+ <p id="angle">Angle: --</p>
+ <p id="direction">Direction: --</p>
+ <p class="note">এটি নির্বাচিত দুই পয়েন্টের সরল দিক ও কোণ দেখায়। বাস্তব শটের ফলাফল বোর্ড, কয়েনের অবস্থান ও সংঘর্ষের ওপর নির্ভর করে।</p>
+</div>
 
- <div class="card">
-  <h2>⭐ About Aim Noman</h2>
-  <p>Practice smart. Play better. Become a Carrom Champion!</p>
- </div>
+<div class="card">
+ <h2>🏆 Practice Tips</h2>
+ <p>🎯 কয়েনের মাঝ বরাবর লক্ষ্য করো।</p>
+ <p>⚡ শটের শক্তি ধীরে ধীরে নিয়ন্ত্রণ করো।</p>
+ <p>📐 ব্যাংক শটের জন্য দেয়ালের প্রতিফলন অনুশীলন করো।</p>
+</div>
 </main>
-
-<footer>© 2027 Aim Noman | All Rights Reserved</footer>
+<footer>© 2027 AIM NOMAN</footer>
 
 <script>
-function showTip(message){
- document.getElementById('tip').innerText=message;
+const canvas=document.getElementById('board');
+const ctx=canvas.getContext('2d');
+const file=document.getElementById('file');
+let img=new Image();
+let loaded=false;
+let striker=null,target=null;
+
+file.addEventListener('change',e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ const url=URL.createObjectURL(f);
+ img.onload=()=>{
+  canvas.width=img.naturalWidth;
+  canvas.height=img.naturalHeight;
+  loaded=true;
+  striker=null;target=null;
+  draw();
+  show('এখন Striker-এর মাঝখানে টাচ করো।');
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;
+});
+
+function draw(){
+ if(!loaded)return;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(img,0,0);
+ if(striker)mark(striker,'#20e8a0','STRIKER');
+ if(target)mark(target,'#ffcf36','TARGET');
+ if(striker&&target){
+  ctx.beginPath();
+  ctx.moveTo(striker.x,striker.y);
+  ctx.lineTo(target.x,target.y);
+  ctx.strokeStyle='#20e8a0';
+  ctx.lineWidth=Math.max(3,canvas.width/250);
+  ctx.setLineDash([12,8]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+ }
 }
-function resetBoard(){
- location.reload();
+function mark(p,color,label){
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,canvas.width/65,0,Math.PI*2);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=Math.max(3,canvas.width/250);
+ ctx.stroke();
+ ctx.fillStyle=color;
+ ctx.font='bold '+Math.max(14,canvas.width/45)+'px Arial';
+ ctx.fillText(label,p.x+canvas.width/45,p.y-canvas.width/45);
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!loaded){show('আগে স্ক্রিনশট আপলোড করো।');return;}
+ const r=canvas.getBoundingClientRect();
+ const p={
+  x:(e.clientX-r.left)*canvas.width/r.width,
+  y:(e.clientY-r.top)*canvas.height/r.height
+ };
+ if(!striker){
+  striker=p;
+  show('Striker নির্বাচন হয়েছে। এবার Target Coin-এ টাচ করো।');
+ }else if(!target){
+  target=p;
+  calculate();
+ }else{
+  striker=p;target=null;
+  show('নতুন Striker নির্বাচন হয়েছে। এবার Target Coin নির্বাচন করো।');
+ }
+ draw();
+});
+function calculate(){
+ const dx=target.x-striker.x;
+ const dy=target.y-striker.y;
+ const angle=Math.atan2(-dy,dx)*180/Math.PI;
+ const a=(angle+360)%360;
+ let dir;
+ if(a<22.5||a>=337.5)dir='ডান দিকে';
+ else if(a<67.5)dir='উপর-ডান দিকে';
+ else if(a<112.5)dir='উপরের দিকে';
+ else if(a<157.5)dir='উপর-বাম দিকে';
+ else if(a<202.5)dir='বাম দিকে';
+ else if(a<247.5)dir='নিচ-বাম দিকে';
+ else if(a<292.5)dir='নিচের দিকে';
+ else dir='নিচ-ডান দিকে';
+ document.getElementById('angle').innerText='Angle: '+a.toFixed(1)+'°';
+ document.getElementById('direction').innerText='Direction: '+dir;
+ show('দুটি পয়েন্ট নির্বাচন হয়েছে। সবুজ লাইনটি তাদের সংযোগ দেখাচ্ছে।');
+}
+function show(t){document.getElementById('result').innerText=t;}
+function resetPoints(){
+ striker=null;target=null;draw();
+ document.getElementById('angle').innerText='Angle: --';
+ document.getElementById('direction').innerText='Direction: --';
+ show('আবার Striker এবং Target নির্বাচন করো।');
+}
+function clearAll(){
+ loaded=false;striker=null;target=null;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ file.value='';
+ resetPoints();
+ show('নতুন স্ক্রিনশট আপলোড করো।');
 }
 </script>
 </body>
