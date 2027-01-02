@@ -3,401 +3,202 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AIM NOMAN</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- padding:24px 18px;
- background:linear-gradient(135deg,#102c50,#091326);
+ padding:20px;background:linear-gradient(135deg,#102c50,#091326);
+ border-bottom:1px solid #29415e
 }
-.logo{font-size:27px;font-weight:900;color:#55d6e8}
-.sub{font-size:10px;letter-spacing:2px;color:#9baec8;margin-top:5px}
-main{max-width:600px;margin:auto;padding:17px}
-.welcome{
- padding:22px;
- border-radius:20px;
- background:linear-gradient(135deg,#173d5c,#14233b);
- margin-bottom:22px;
-}
-.welcome small{color:#55d6e8;letter-spacing:2px}
-h2{font-size:23px;margin:12px 0}
+.logo{font-size:25px;font-weight:900;color:#55d6e8}
+.sub{font-size:11px;color:#9baec8;margin-top:5px;letter-spacing:2px}
+main{max-width:650px;margin:auto;padding:16px}
+h2{font-size:22px}
 p{color:#a9b9ce;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
- background:#14233b;
- border:1px solid #263c59;
- border-radius:17px;
- padding:17px;
- min-height:125px;
- cursor:pointer;
+.card,.panel{
+ background:#14233b;border:1px solid #29415e;
+ border-radius:16px;padding:16px;margin:12px 0
 }
-.card:active{background:#203b58}
-.icon{font-size:27px;margin-bottom:15px}
-.card b{font-size:15px}
-.card small{display:block;color:#9baec8;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{cursor:pointer;min-height:110px}
+.card b{display:block;margin-top:12px}
+.icon{font-size:28px}
 button{
- border:0;
- border-radius:11px;
- padding:12px 17px;
- background:#55d6e8;
- color:#071323;
- font-weight:bold;
- cursor:pointer;
- margin:4px 0;
+ border:0;border-radius:10px;padding:13px 16px;
+ background:#55d6e8;color:#071323;
+ font-weight:bold;font-size:14px;margin:4px;cursor:pointer
 }
 .secondary{background:#263c59;color:white}
+.danger{background:#a52e42;color:white}
 .page{display:none}
 .page.active{display:block}
-.back{margin-bottom:20px}
-input{
- width:100%;
- padding:14px;
- margin:8px 0;
- background:#0b1628;
- border:1px solid #38516e;
- border-radius:10px;
- color:white;
+#screen{
+ width:100%;display:block;background:#05080d;
+ border-radius:12px;touch-action:pan-y
 }
-.option{
- padding:15px;
- margin:10px 0;
- background:#14233b;
- border-radius:12px;
+.status{
+ padding:12px;background:#0b1628;border-radius:10px;
+ color:#55d6e8;font-size:13px;margin:12px 0
 }
-footer{text-align:center;color:#71849c;font-size:11px;padding:25px}
-
-/* ANALYZER */
-.analyzer{
- background:#101a2c;
- border:1px solid #29415e;
- border-radius:16px;
- padding:12px;
- margin:15px 0;
-}
-#liveCanvas{
- width:100%;
- max-height:65vh;
- object-fit:contain;
- display:block;
- background:#080d18;
- border-radius:10px;
- touch-action:none;
-}
-.analyzer-status{
- padding:12px;
- background:#0b1628;
- border-radius:10px;
- margin:10px 0;
- color:#55d6e8;
- font-size:13px;
-}
-.analyzer button{margin:4px}
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
-}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{
- background:#0b1628;
- padding:12px;
- border-radius:10px;
- font-size:13px;
+ background:#0b1628;padding:12px 5px;text-align:center;
+ border-radius:10px;font-size:12px;color:#9baec8
 }
+.stat strong{display:block;color:#55d6e8;font-size:21px;margin-bottom:5px}
+.note{font-size:12px;color:#91a5c0}
+.back{margin-bottom:15px}
+footer{text-align:center;color:#71849c;font-size:11px;padding:25px}
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">🎯 AIM NOMAN</div>
- <div class="sub">PREMIUM GAMING COMPANION</div>
+ <div class="sub">PREMIUM CARROM ANALYZER</div>
 </header>
 
 <main>
 
-<!-- HOME -->
 <section id="home" class="page active">
- <div class="welcome">
-  <small>WELCOME TO AIM NOMAN</small>
-  <h2>তোমার গেমিং,<br>তোমার কন্ট্রোল।</h2>
-  <p>Carrom Practice & Gaming Guide</p>
+ <div class="panel">
+  <h2>WELCOME TO AIM NOMAN</h2>
+  <p>তোমার গেমিং, তোমার কন্ট্রোল।</p>
+  <p>Live Carrom Screen Analyzer</p>
  </div>
-
  <h3>✨ MAIN FEATURES</h3>
-
  <div class="grid">
-
-  <div class="card" onclick="openPage('automation')">
-   <div class="icon">⚡</div>
-   <b>Automation</b>
-   <small>Smart tools</small>
-  </div>
-
-  <div class="card" onclick="openPage('skins')">
-   <div class="icon">🎨</div>
-   <b>Skins</b>
-   <small>Custom themes</small>
-  </div>
-
-  <div class="card" onclick="openPage('drawings')">
-   <div class="icon">✏️</div>
-   <b>Drawings</b>
-   <small>Practice board</small>
-  </div>
-
-  <div class="card" onclick="openPage('login')">
-   <div class="icon">🔐</div>
-   <b>Login System</b>
-   <small>Account access</small>
-  </div>
-
-  <div class="card" onclick="openPage('premium')">
-   <div class="icon">👑</div>
-   <b>Premium</b>
-   <small>Special features</small>
-  </div>
-
-  <div class="card" onclick="openPage('settings')">
-   <div class="icon">⚙️</div>
-   <b>Settings</b>
-   <small>App controls</small>
-  </div>
-
-  <div class="card" onclick="openPage('support')">
-   <div class="icon">✈️</div>
-   <b>Telegram Support</b>
-   <small>Help & updates</small>
-  </div>
-
   <div class="card" onclick="openPage('analyzer')">
-   <div class="icon">🎯</div>
-   <b>Live Analyzer</b>
+   <div class="icon">🎯</div><b>Live Analyzer</b>
    <small>Screen & Coin Detection</small>
   </div>
-
+  <div class="card" onclick="openPage('practice')">
+   <div class="icon">⚡</div><b>Practice Guide</b>
+   <small>Improve your aim</small>
+  </div>
+  <div class="card" onclick="openPage('settings')">
+   <div class="icon">⚙️</div><b>Settings</b>
+   <small>App information</small>
+  </div>
+  <div class="card" onclick="openPage('about')">
+   <div class="icon">ℹ️</div><b>About</b>
+   <small>About this app</small>
+  </div>
  </div>
 </section>
 
-<!-- PRACTICE -->
-<section id="automation" class="page">
+<section id="analyzer" class="page">
  <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>⚡ Carrom Practice Guide</h2>
+ <h2>🎯 LIVE SCREEN ANALYZER</h2>
+ <p>গেমের স্ক্রিন শেয়ার করে বোর্ডের গুটি শনাক্ত করার চেষ্টা করো।</p>
 
- <div class="option">
-  <h3>🎯 1. Basic Aim Practice</h3>
-  <p>প্রথমে সোজা স্ট্রাইক করার অনুশীলন করো। প্রতিদিন ১০ মিনিট সময় দাও।</p>
+ <div class="panel">
+  <button onclick="startAnalyzer()">▶ START LIVE ANALYZER</button>
+  <button class="danger" onclick="stopAnalyzer()">■ STOP</button>
+  <div id="status" class="status">Waiting for screen sharing permission...</div>
+  <canvas id="screen"></canvas>
+  <div class="note">স্ক্রিন শেয়ার চালু হলে এখানে লাইভ স্ক্রিন দেখা যাবে।</div>
  </div>
 
- <div class="option">
-  <h3>🎱 2. Striker Control</h3>
-  <p>স্ট্রাইকারের গতি ও দিক নিয়ন্ত্রণ করার অনুশীলন করো।</p>
+ <div class="panel">
+  <h3>📊 DETECTION RESULTS</h3>
+  <div class="statgrid">
+   <div class="stat"><strong id="redCount">0</strong>Red Coins</div>
+   <div class="stat"><strong id="whiteCount">0</strong>White Coins</div>
+   <div class="stat"><strong id="blackCount">0</strong>Black Coins</div>
+  </div>
  </div>
 
- <div class="option">
-  <h3>📐 3. Angle Practice</h3>
-  <p>বোর্ডের বিভিন্ন কোণ থেকে গুটি পকেটে ফেলার চেষ্টা করো।</p>
- </div>
-
- <div class="option">
-  <h3>⚫ 4. Queen Practice</h3>
-  <p>কুইন পকেট করার পর নিজের গুটি দিয়ে কভার করার অনুশীলন করো।</p>
- </div>
-
- <div class="option">
-  <h3>🏆 Daily Challenge</h3>
-  <p>প্রতিদিন ২০টি সঠিক শট দেওয়ার লক্ষ্য রাখো।</p>
+ <div class="panel">
+  <h3>🏹 AIM PREDICTION</h3>
+  <p>স্ক্রিনের শনাক্ত করা কোনো গুটির ওপর চাপ দিয়ে সেটি নির্বাচন করো। এরপর টেনে শটের দিক নির্ধারণ করো।</p>
+  <div id="aimStatus" class="status">No striker selected</div>
+  <button class="secondary" onclick="clearAim()">CLEAR AIM</button>
+  <p class="note">তীরটি তোমার নির্ধারিত দিক দেখাবে। এটি প্রকৃত গেমের শট নিয়ন্ত্রণ করে না।</p>
  </div>
 </section>
 
-<!-- SKINS -->
-<section id="skins" class="page">
+<section id="practice" class="page">
  <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>🎨 Choose Your Skin</h2>
- <div class="option" onclick="setTheme('#080d18')">🌑 Midnight Dark</div>
- <div class="option" onclick="setTheme('#102b38')">🌊 Ocean Blue</div>
- <div class="option" onclick="setTheme('#25163b')">💜 Royal Purple</div>
+ <h2>⚡ CARROM PRACTICE</h2>
+ <div class="panel">
+  <h3>🎯 Basic Aim</h3>
+  <p>সোজা শট এবং গুটির দূরত্ব বুঝে অনুশীলন করো।</p>
+ </div>
+ <div class="panel">
+  <h3>📐 Angle Practice</h3>
+  <p>বিভিন্ন কোণ থেকে পকেটে গুটি ফেলার অনুশীলন করো।</p>
+ </div>
+ <div class="panel">
+  <h3>🎱 Striker Control</h3>
+  <p>স্ট্রাইকারের গতি ও দিক নিয়ন্ত্রণ শেখো।</p>
+ </div>
 </section>
 
-<!-- DRAWING -->
-<section id="drawings" class="page">
- <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>✏️ Practice Drawing</h2>
- <canvas id="board" width="600" height="400"
- style="width:100%;background:#eee;border-radius:12px;touch-action:none"></canvas>
- <br><br>
- <button onclick="clearBoard()">Clear Board</button>
-</section>
-
-<!-- LOGIN -->
-<section id="login" class="page">
- <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>🔐 Login System</h2>
- <input id="email" placeholder="Enter your email">
- <input id="password" type="password" placeholder="Enter password">
- <button onclick="demoLogin()">LOGIN</button>
- <p id="loginmsg">Login screen demo. Real account login needs a secure backend.</p>
-</section>
-
-<!-- PREMIUM -->
-<section id="premium" class="page">
- <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>👑 Premium</h2>
- <div class="option">✨ Premium Themes</div>
- <div class="option">🚀 Extra Practice Tools</div>
- <div class="option">💎 More Customization</div>
- <p>Premium সুবিধা এখনো Demo অবস্থায় আছে।</p>
-</section>
-
-<!-- SETTINGS -->
 <section id="settings" class="page">
  <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>⚙️ Settings</h2>
- <div class="option">App Name: Aim Noman</div>
- <div class="option">Version: 2.0</div>
- <div class="option" onclick="setTheme('#080d18')">Reset Dark Theme</div>
+ <h2>⚙️ SETTINGS</h2>
+ <div class="panel">App Name: AIM NOMAN</div>
+ <div class="panel">Version: 2.0</div>
+ <div class="panel">Theme: Premium Dark</div>
 </section>
 
-<!-- SUPPORT -->
-<section id="support" class="page">
+<section id="about" class="page">
  <button class="back secondary" onclick="goHome()">← Back</button>
- <h2>✈️ Telegram Support</h2>
- <p>তোমার অফিসিয়াল Telegram Support Link এখানে যুক্ত করা যাবে।</p>
-</section>
-
-<!-- LIVE ANALYZER -->
-<section id="analyzer" class="page">
- <button class="back secondary" onclick="stopAnalyzer();goHome()">← Back</button>
-
- <h2>🎯 AIM NOMAN ANALYZER</h2>
-
- <div class="analyzer">
-
-  <video id="screenVideo" autoplay playsinline muted style="display:none"></video>
-
-  <canvas id="liveCanvas" width="640" height="900"></canvas>
-
-  <div id="analyzerStatus" class="analyzer-status">
-   Analyzer Ready. Start Screen Sharing.
-  </div>
-
-  <button onclick="startAnalyzer()">START LIVE ANALYZER</button>
-  <button class="secondary" onclick="stopAnalyzer()">STOP</button>
-
-  <div class="stats">
-   <div class="stat">
-    Detected Coins<br>
-    <b id="coinCount">0</b>
-   </div>
-   <div class="stat">
-    Striker Status<br>
-    <b id="strikerStatus">Searching...</b>
-   </div>
-  </div>
-
-  <p>গুটির অবস্থান শনাক্ত করার চেষ্টা চলছে।</p>
-  <p>স্ক্রিনের ওপর আঙুল দিয়ে টেনে Aim Line দেখাতে পারো।</p>
+ <h2>ℹ️ ABOUT</h2>
+ <div class="panel">
+  <p>AIM NOMAN</p>
+  <p>Carrom practice and experimental live screen analysis application.</p>
  </div>
 </section>
 
-<footer>© 2027 AIM NOMAN • ALL RIGHTS RESERVED</footer>
-
+<footer>© 2027 AIM NOMAN</footer>
 </main>
 
-<script>
+<video id="video" autoplay playsinline muted
+ style="display:none"></video>
 
-/* PAGE CONTROL */
+<script>
+const $=id=>document.getElementById(id);
 
 function openPage(id){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
- document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
 }
-
-function goHome(){
- openPage('home');
-}
-
-function setTheme(color){
- document.body.style.background=color;
-}
-
-function demoLogin(){
- document.getElementById('loginmsg').innerText=
- 'এটি শুধু Login UI Demo। বাস্তব লগইন এখনো সংযুক্ত হয়নি।';
-}
-
-/* DRAWING */
-
-const board=document.getElementById('board');
-const bctx=board.getContext('2d');
-let drawing=false;
-
-board.addEventListener('pointerdown',e=>{
- drawing=true;
- board.setPointerCapture(e.pointerId);
- bctx.beginPath();
- bctx.moveTo(
-  e.offsetX*600/board.clientWidth,
-  e.offsetY*400/board.clientHeight
- );
-});
-
-board.addEventListener('pointermove',e=>{
- if(!drawing)return;
- bctx.lineWidth=4;
- bctx.lineCap='round';
- bctx.strokeStyle='#152b50';
- bctx.lineTo(
-  e.offsetX*600/board.clientWidth,
-  e.offsetY*400/board.clientHeight
- );
- bctx.stroke();
-});
-
-board.addEventListener('pointerup',()=>drawing=false);
-board.addEventListener('pointercancel',()=>drawing=false);
-
-function clearBoard(){
- bctx.clearRect(0,0,600,400);
-}
-
-/* LIVE ANALYZER */
-
-const video=document.getElementById('screenVideo');
-const canvas=document.getElementById('liveCanvas');
-const ctx=canvas.getContext('2d',{willReadFrequently:true});
-const statusBox=document.getElementById('analyzerStatus');
+function goHome(){openPage('home')}
 
 let stream=null;
 let running=false;
 let coins=[];
-let striker=null;
-let aimEnd=null;
-let lastProcess=0;
-let frameRequest=null;
+let selected=null;
+let aim=null;
+let animation=null;
+
+const canvas=$('screen');
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+const video=$('video');
+
+const work=document.createElement('canvas');
+const wctx=work.getContext('2d',{willReadFrequently:true});
 
 async function startAnalyzer(){
-
  if(running)return;
 
+ if(!navigator.mediaDevices ||
+    !navigator.mediaDevices.getDisplayMedia){
+  $('status').innerText=
+   'এই ব্রাউজারে Screen Capture সমর্থিত নয়। Chrome-এ চেষ্টা করো।';
+  return;
+ }
+
  try{
-
-  if(!navigator.mediaDevices ||
-     !navigator.mediaDevices.getDisplayMedia){
-   throw new Error('এই ব্রাউজারে Screen Capture সমর্থিত নয়।');
-  }
-
   stream=await navigator.mediaDevices.getDisplayMedia({
-   video:true,
+   video:{frameRate:15},
    audio:false
   });
 
@@ -405,288 +206,269 @@ async function startAnalyzer(){
   await video.play();
 
   running=true;
-  statusBox.textContent='Screen connected. Analyzing...';
+  $('status').innerText='Screen sharing active. Analyzing...';
 
-  stream.getVideoTracks()[0].addEventListener(
-   'ended',stopAnalyzer
-  );
+  stream.getVideoTracks()[0].addEventListener('ended',stopAnalyzer);
 
-  frameRequest=requestAnimationFrame(analyzeFrame);
+  animate();
 
  }catch(error){
-  statusBox.textContent='Error: '+error.message;
+  $('status').innerText='Permission denied or screen sharing cancelled.';
+  console.error(error);
  }
 }
 
 function stopAnalyzer(){
-
  running=false;
-
- if(frameRequest!==null){
-  cancelAnimationFrame(frameRequest);
-  frameRequest=null;
- }
-
- if(stream){
-  stream.getTracks().forEach(track=>track.stop());
-  stream=null;
- }
-
+ if(animation)cancelAnimationFrame(animation);
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=null;
  video.srcObject=null;
- statusBox.textContent='Analyzer stopped.';
- document.getElementById('strikerStatus').textContent='Searching...';
+ $('status').innerText='Analyzer stopped.';
 }
 
-/* COLOR DETECTION */
+function detectCoins(){
+ if(!video.videoWidth)return;
 
-function classify(r,g,b){
+ const W=320;
+ const H=Math.round(W*video.videoHeight/video.videoWidth);
 
- if(r>140 && g<110 && b<110 && r>g*1.4){
-  return 1;
- }
+ work.width=W;
+ work.height=H;
+ wctx.drawImage(video,0,0,W,H);
 
- if(r>190 && g>190 && b>175 &&
-    Math.max(r,g,b)-Math.min(r,g,b)<55){
-  return 2;
- }
+ let data;
+ try{
+  data=wctx.getImageData(0,0,W,H).data;
+ }catch(e){return;}
 
- if(r<65 && g<65 && b<65){
-  return 3;
- }
+ const mask=new Uint8Array(W*H);
+ const type=new Uint8Array(W*H);
 
- if(r>160 && g>90 && g>b*1.2 && r>g*1.15){
-  return 4;
- }
+ for(let y=0;y<H;y++){
+  for(let x=0;x<W;x++){
+   const i=(y*W+x)*4;
+   const r=data[i],g=data[i+1],b=data[i+2];
+   const max=Math.max(r,g,b);
+   const min=Math.min(r,g,b);
+   const sat=max-min;
+   const n=y*W+x;
 
- return 0;
-}
-
-/* FIND COLOR GROUPS */
-
-function detectObjects(image){
-
- const w=image.width;
- const h=image.height;
- const data=image.data;
-
- const visited=new Uint8Array(w*h);
- const objects=[];
-
- for(let y=1;y<h-1;y++){
-
-  for(let x=1;x<w-1;x++){
-
-   const start=y*w+x;
-
-   if(visited[start])continue;
-
-   const pos=start*4;
-   const type=classify(
-    data[pos],data[pos+1],data[pos+2]
-   );
-
-   if(!type)continue;
-
-   const queue=[start];
-   visited[start]=1;
-
-   let head=0;
-   let count=0;
-   let sx=0,sy=0;
-   let minX=w,maxX=0,minY=h,maxY=0;
-
-   while(head<queue.length && count<250){
-
-    const n=queue[head++];
-    const nx=n%w;
-    const ny=Math.floor(n/w);
-    const p=n*4;
-
-    if(classify(data[p],data[p+1],data[p+2])!==type){
-     continue;
-    }
-
-    count++;
-    sx+=nx;
-    sy+=ny;
-
-    minX=Math.min(minX,nx);
-    maxX=Math.max(maxX,nx);
-    minY=Math.min(minY,ny);
-    maxY=Math.max(maxY,ny);
-
-    const neighbors=[
-     n-1,n+1,n-w,n+w
-    ];
-
-    for(const next of neighbors){
-
-     if(next<0 || next>=w*h || visited[next])continue;
-
-     visited[next]=1;
-     queue.push(next);
-    }
+   if(r>125 && r>g*1.35 && r>b*1.25 && sat>65){
+    mask[n]=1;type[n]=1;
    }
-
-   const bw=maxX-minX+1;
-   const bh=maxY-minY+1;
-   const ratio=bw/bh;
-
-   if(count>=5 && count<=160 &&
-      ratio>0.55 && ratio<1.8){
-
-    objects.push({
-     x:sx/count,
-     y:sy/count,
-     type:type,
-     size:Math.sqrt(count/Math.PI)
-    });
+   else if(max>190 && sat<65){
+    mask[n]=1;type[n]=2;
+   }
+   else if(max<45){
+    mask[n]=1;type[n]=3;
    }
   }
  }
 
- return objects;
+ const visited=new Uint8Array(W*H);
+ const found=[];
+ const queue=new Int32Array(W*H);
+
+ for(let n=0;n<W*H;n++){
+  if(!mask[n]||visited[n])continue;
+
+  let head=0,tail=0;
+  queue[tail++]=n;
+  visited[n]=1;
+
+  let minX=W,maxX=0,minY=H,maxY=0;
+  let sx=0,sy=0,count=0;
+  const kinds=[0,0,0,0];
+
+  while(head<tail){
+   const p=queue[head++];
+   const x=p%W,y=Math.floor(p/W);
+   sx+=x;sy+=y;count++;
+   kinds[type[p]]++;
+
+   minX=Math.min(minX,x);
+   maxX=Math.max(maxX,x);
+   minY=Math.min(minY,y);
+   maxY=Math.max(maxY,y);
+
+   const neighbors=[p-1,p+1,p-W,p+W];
+
+   for(let q of neighbors){
+    if(q<0||q>=W*H||visited[q]||!mask[q])continue;
+    const qx=q%W,qy=Math.floor(q/W);
+    if(Math.abs(qx-x)+Math.abs(qy-y)>1)continue;
+    visited[q]=1;
+    queue[tail++]=q;
+   }
+  }
+
+  const bw=maxX-minX+1;
+  const bh=maxY-minY+1;
+
+  if(count<12||count>350||bw<4||bh<4)continue;
+  if(bw/bh<0.55||bw/bh>1.8)continue;
+
+  const kind=kinds.indexOf(Math.max(kinds[1],kinds[2],kinds[3]));
+  if(kind===0)continue;
+
+  found.push({
+   x:sx/count,
+   y:sy/count,
+   r:(bw+bh)/4,
+   type:kind
+  });
+ }
+
+ return found;
 }
 
-/* FRAME ANALYSIS */
+let lastDetect=0;
 
-function analyzeFrame(time){
-
+function animate(){
  if(!running)return;
 
- if(video.readyState>=2 && time-lastProcess>150){
-
-  lastProcess=time;
-
+ if(video.readyState>=2){
   const vw=video.videoWidth;
   const vh=video.videoHeight;
 
-  if(vw && vh){
-
-   if(canvas.width!==vw || canvas.height!==vh){
+  if(vw&&vh){
+   if(canvas.width!==vw||canvas.height!==vh){
     canvas.width=vw;
     canvas.height=vh;
    }
 
-   const sw=240;
-   const sh=Math.max(1,Math.round(sw*vh/vw));
+   ctx.drawImage(video,0,0,vw,vh);
 
-   const temp=document.createElement('canvas');
-   temp.width=sw;
-   temp.height=sh;
+   if(Date.now()-lastDetect>450){
+    coins=detectCoins()||[];
+    lastDetect=Date.now();
+    updateCounts();
+   }
 
-   const tc=temp.getContext('2d',{
-    willReadFrequently:true
-   });
-
-   tc.drawImage(video,0,0,sw,sh);
-
-   const image=tc.getImageData(0,0,sw,sh);
-
-   coins=detectObjects(image);
-
-   striker=coins.find(c=>c.type===4)||null;
-
-   drawOverlay(vw,vh,sw,sh);
-
-   document.getElementById('coinCount').textContent=
-    coins.filter(c=>c.type!==4).length;
-
-   document.getElementById('strikerStatus').textContent=
-    striker?'Possible striker detected':'Not detected';
-
-   statusBox.textContent=
-    'Live screen active • Experimental color detection';
+   drawOverlay();
   }
  }
 
- frameRequest=requestAnimationFrame(analyzeFrame);
+ animation=requestAnimationFrame(animate);
 }
 
-/* DRAW DETECTION MARKERS */
+function updateCounts(){
+ $('redCount').innerText=coins.filter(c=>c.type===1).length;
+ $('whiteCount').innerText=coins.filter(c=>c.type===2).length;
+ $('blackCount').innerText=coins.filter(c=>c.type===3).length;
+ $('status').innerText='Screen active • '+coins.length+' possible coins detected';
+}
 
-function drawOverlay(vw,vh,sw,sh){
-
- ctx.drawImage(video,0,0,vw,vh);
-
- const sx=vw/sw;
- const sy=vh/sh;
+function drawOverlay(){
+ const sx=canvas.width/320;
+ const sy=canvas.height/(work.height||1);
 
  coins.forEach(c=>{
-
-  const x=c.x*sx;
-  const y=c.y*sy;
-  const radius=Math.max(9,c.size*sx);
+  const x=c.x*sx,y=c.y*sy,r=c.r*sx;
 
   ctx.beginPath();
-  ctx.arc(x,y,radius,0,Math.PI*2);
-
-  const colors={
-   1:'#ff4545',
-   2:'#ffffff',
-   3:'#38bdf8',
-   4:'#ffcc00'
-  };
-
-  ctx.strokeStyle=colors[c.type];
+  ctx.arc(x,y,r+4,0,Math.PI*2);
+  ctx.strokeStyle=c.type===1?'#ff334f':
+   c.type===2?'#ffffff':'#42a5ff';
   ctx.lineWidth=3;
   ctx.stroke();
+
+  if(c===selected){
+   ctx.beginPath();
+   ctx.arc(x,y,r+10,0,Math.PI*2);
+   ctx.strokeStyle='#55d6e8';
+   ctx.lineWidth=3;
+   ctx.stroke();
+  }
  });
 
- if(striker && aimEnd){
+ if(selected&&aim){
+  const x=selected.x*sx;
+  const y=selected.y*sy;
 
-  const x=striker.x*sx;
-  const y=striker.y*sy;
+  const dx=aim.x-x;
+  const dy=aim.y-y;
+  const len=Math.hypot(dx,dy);
 
-  ctx.beginPath();
-  ctx.setLineDash([9,8]);
-  ctx.moveTo(x,y);
-  ctx.lineTo(aimEnd.x,aimEnd.y);
-  ctx.strokeStyle='#ffffff';
-  ctx.lineWidth=4;
-  ctx.stroke();
-  ctx.setLineDash([]);
+  if(len>5){
+   const ux=dx/len,uy=dy/len;
+   const endX=x+ux*Math.min(len*2,canvas.width*.8);
+   const endY=y+uy*Math.min(len*2,canvas.width*.8);
 
-  ctx.beginPath();
-  ctx.arc(aimEnd.x,aimEnd.y,8,0,Math.PI*2);
-  ctx.fillStyle='#ffcc00';
-  ctx.fill();
+   ctx.beginPath();
+   ctx.moveTo(x,y);
+   ctx.lineTo(endX,endY);
+   ctx.strokeStyle='#ffb52e';
+   ctx.lineWidth=4;
+   ctx.setLineDash([8,8]);
+   ctx.stroke();
+   ctx.setLineDash([]);
+
+   ctx.beginPath();
+   ctx.moveTo(endX,endY);
+   ctx.lineTo(endX-ux*18-uy*10,endY-uy*18+ux*10);
+   ctx.lineTo(endX-ux*18+uy*10,endY-uy*18-ux*10);
+   ctx.closePath();
+   ctx.fillStyle='#ffb52e';
+   ctx.fill();
+
+   $('aimStatus').innerText=
+    'Aim direction: '+Math.round(Math.atan2(-dy,dx)*180/Math.PI)+'°';
+  }
  }
 }
 
-/* MANUAL AIM PREVIEW */
+function canvasPoint(e){
+ const r=canvas.getBoundingClientRect();
+ return {
+  x:(e.clientX-r.left)*canvas.width/r.width,
+  y:(e.clientY-r.top)*canvas.height/r.height
+ };
+}
+
+let dragging=false;
 
 canvas.addEventListener('pointerdown',e=>{
+ if(!running)return;
+ const p=canvasPoint(e);
+ let nearest=null,best=Infinity;
 
- if(!running || !striker)return;
+ coins.forEach(c=>{
+  const dx=c.x*canvas.width/320-p.x;
+  const dy=c.y*canvas.height/(work.height||1)-p.y;
+  const d=Math.hypot(dx,dy);
+  if(d<best){best=d;nearest=c;}
+ });
 
- canvas.setPointerCapture(e.pointerId);
-
- aimEnd={
-  x:e.offsetX*canvas.width/canvas.clientWidth,
-  y:e.offsetY*canvas.height/canvas.clientHeight
- };
+ if(nearest&&best<canvas.width*.07){
+  selected=nearest;
+  dragging=true;
+  aim=p;
+  canvas.setPointerCapture(e.pointerId);
+ }
 });
 
 canvas.addEventListener('pointermove',e=>{
-
- if(!running || !striker || !e.buttons)return;
-
- aimEnd={
-  x:e.offsetX*canvas.width/canvas.clientWidth,
-  y:e.offsetY*canvas.height/canvas.clientHeight
- };
+ if(!dragging||!selected)return;
+ aim=canvasPoint(e);
 });
 
 canvas.addEventListener('pointerup',()=>{
-
- if(running){
-  statusBox.textContent=
-   'Manual aim preview. Not a physics prediction.';
- }
+ dragging=false;
 });
 
-</script>
+canvas.addEventListener('pointercancel',()=>{
+ dragging=false;
+});
 
+function clearAim(){
+ selected=null;
+ aim=null;
+ $('aimStatus').innerText='No striker selected';
+}
+
+window.addEventListener('pagehide',stopAnalyzer);
+</script>
 </body>
 </html>
