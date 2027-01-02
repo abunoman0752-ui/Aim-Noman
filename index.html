@@ -3,183 +3,143 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aim Noman - Carrom Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim Noman</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:linear-gradient(130deg,#073b32,#111b30)}
-.logo{font-size:27px;font-weight:bold;color:#39e6a5}
-header p{color:#bdcbd5}
-main{max-width:600px;margin:auto;padding:16px}
-.card{background:#142033;border:1px solid #30415a;border-radius:16px;padding:18px;margin-bottom:16px}
-h2{font-size:20px}
-button,.upload{background:#16c78b;color:#071b15;border:0;border-radius:10px;padding:13px;font-weight:bold;font-size:14px;cursor:pointer}
-button{margin:4px}
-.upload{display:inline-block}
-input{display:none}
-#preview{width:100%;display:block;touch-action:pan-y}
-.canvasbox{position:relative;width:100%;overflow:hidden;border-radius:10px;background:#080d18}
-canvas{width:100%;height:auto;display:block;touch-action:pan-y}
-.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-.secondary{background:#26364c;color:white}
-#result{line-height:1.8;color:#d6e7f5}
-.note{font-size:13px;color:#aab9ca;line-height:1.6}
-footer{text-align:center;color:#8796a8;padding:20px}
+header{padding:24px 18px;background:linear-gradient(135deg,#102c50,#091326)}
+.logo{font-size:27px;font-weight:900;color:#55d6e8}
+.sub{font-size:10px;letter-spacing:2px;color:#9baec8;margin-top:5px}
+main{max-width:600px;margin:auto;padding:17px}
+.welcome{padding:22px;border-radius:20px;background:linear-gradient(135deg,#173d5c,#14233b);margin-bottom:22px}
+.welcome small{color:#55d6e8;letter-spacing:2px}
+h2{font-size:23px;margin:12px 0}
+p{color:#a9b9ce;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#14233b;border:1px solid #263c59;border-radius:17px;padding:17px;min-height:125px;cursor:pointer}
+.card:active{background:#203b58}
+.icon{font-size:27px;margin-bottom:15px}
+.card b{font-size:15px}
+.card small{display:block;color:#9baec8;margin-top:7px}
+button{border:0;border-radius:11px;padding:12px 17px;background:#55d6e8;color:#071323;font-weight:bold;cursor:pointer}
+.secondary{background:#263c59;color:white}
+.page{display:none}
+.page.active{display:block}
+.back{margin-bottom:20px}
+input{width:100%;padding:14px;margin:8px 0;background:#0b1628;border:1px solid #38516e;border-radius:10px;color:white}
+.option{padding:15px;margin:10px 0;background:#14233b;border-radius:12px}
+footer{text-align:center;color:#71849c;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">🎯 AIM NOMAN</div>
- <p>Carrom Pool Aim Assistant</p>
+ <div class="sub">PREMIUM GAMING COMPANION</div>
 </header>
-
 <main>
-<div class="card">
- <h2>🎮 Screenshot Aim Analyzer</h2>
- <p>Carrom Pool গেমের বোর্ডের স্ক্রিনশট আপলোড করো।</p>
- <label class="upload">
-  📷 Upload Screenshot
-  <input type="file" id="file" accept="image/*">
- </label>
- <p class="note">নিজের ফোন থেকে Carrom Pool-এর স্ক্রিনশট নির্বাচন করো।</p>
-</div>
-
-<div class="card">
- <h2>🎯 Select Your Shot</h2>
- <p class="note">
-  ১. প্রথমে Striker-এর মাঝখানে টাচ করো।<br>
-  ২. এরপর যে Coin মারতে চাও তার মাঝখানে টাচ করো।<br>
-  ৩. শটের দিক ও কোণ দেখতে পাবে।
- </p>
- <div class="canvasbox">
-  <canvas id="board"></canvas>
+<section id="home" class="page active">
+ <div class="welcome">
+  <small>WELCOME TO AIM NOMAN</small>
+  <h2>তোমার গেমিং,<br>তোমার কন্ট্রোল।</h2>
+  <p>Carrom Practice & Gaming Guide</p>
  </div>
- <div class="actions">
-  <button onclick="resetPoints()" class="secondary">Reset Points</button>
-  <button onclick="clearAll()" class="secondary">Clear Image</button>
+ <h3>✨ MAIN FEATURES</h3>
+ <div class="grid">
+  <div class="card" onclick="openPage('automation')"><div class="icon">⚡</div><b>Automation</b><small>Smart tools</small></div>
+  <div class="card" onclick="openPage('skins')"><div class="icon">🎨</div><b>Skins</b><small>Custom themes</small></div>
+  <div class="card" onclick="openPage('drawings')"><div class="icon">✏️</div><b>Drawings</b><small>Practice board</small></div>
+  <div class="card" onclick="openPage('login')"><div class="icon">🔐</div><b>Login System</b><small>Account access</small></div>
+  <div class="card" onclick="openPage('premium')"><div class="icon">👑</div><b>Premium</b><small>Special features</small></div>
+  <div class="card" onclick="openPage('settings')"><div class="icon">⚙️</div><b>Settings</b><small>App controls</small></div>
+  <div class="card" onclick="openPage('support')"><div class="icon">✈️</div><b>Telegram Support</b><small>Help & updates</small></div>
  </div>
- <div id="result">প্রথমে একটি স্ক্রিনশট আপলোড করো।</div>
-</div>
+</section>
 
-<div class="card">
- <h2>📐 Shot Information</h2>
- <p id="angle">Angle: --</p>
- <p id="direction">Direction: --</p>
- <p class="note">এটি নির্বাচিত দুই পয়েন্টের সরল দিক ও কোণ দেখায়। বাস্তব শটের ফলাফল বোর্ড, কয়েনের অবস্থান ও সংঘর্ষের ওপর নির্ভর করে।</p>
-</div>
+<section id="automation" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>⚡ Automation</h2>
+ <div class="option">🎯 Carrom Practice Guide</div>
+ <div class="option">📌 নিজের Practice Routine তৈরি করো</div>
+ <p>এখানে নিরাপদ প্র্যাকটিস ও শর্টকাট টুল যোগ করা হবে।</p>
+</section>
 
-<div class="card">
- <h2>🏆 Practice Tips</h2>
- <p>🎯 কয়েনের মাঝ বরাবর লক্ষ্য করো।</p>
- <p>⚡ শটের শক্তি ধীরে ধীরে নিয়ন্ত্রণ করো।</p>
- <p>📐 ব্যাংক শটের জন্য দেয়ালের প্রতিফলন অনুশীলন করো।</p>
-</div>
+<section id="skins" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>🎨 Choose Your Skin</h2>
+ <div class="option" onclick="setTheme('#080d18')">🌑 Midnight Dark</div>
+ <div class="option" onclick="setTheme('#102b38')">🌊 Ocean Blue</div>
+ <div class="option" onclick="setTheme('#25163b')">💜 Royal Purple</div>
+</section>
+
+<section id="drawings" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>✏️ Practice Drawing</h2>
+ <canvas id="board" width="600" height="400" style="width:100%;background:#eee;border-radius:12px;touch-action:none"></canvas>
+ <br><br>
+ <button onclick="clearBoard()">Clear Board</button>
+</section>
+
+<section id="login" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>🔐 Login System</h2>
+ <input id="email" placeholder="Enter your email">
+ <input id="password" type="password" placeholder="Enter password">
+ <button onclick="demoLogin()">LOGIN</button>
+ <p id="loginmsg">Login screen demo. Real account login needs a secure backend.</p>
+</section>
+
+<section id="premium" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>👑 Premium</h2>
+ <div class="option">✨ Premium Themes</div>
+ <div class="option">🚀 Extra Practice Tools</div>
+ <div class="option">💎 More Customization</div>
+ <p>Premium সুবিধা এখনো Demo অবস্থায় আছে।</p>
+</section>
+
+<section id="settings" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>⚙️ Settings</h2>
+ <div class="option">App Name: Aim Noman</div>
+ <div class="option">Version: 1.0</div>
+ <div class="option" onclick="setTheme('#080d18')">Reset Dark Theme</div>
+</section>
+
+<section id="support" class="page">
+ <button class="back secondary" onclick="goHome()">← Back</button>
+ <h2>✈️ Telegram Support</h2>
+ <p>তোমার অফিসিয়াল Telegram Support Link এখানে যুক্ত করা যাবে।</p>
+</section>
+
+<footer>© 2027 AIM NOMAN • ALL RIGHTS RESERVED</footer>
 </main>
-<footer>© 2027 AIM NOMAN</footer>
-
 <script>
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function goHome(){openPage('home')}
+function setTheme(color){document.body.style.background=color}
+function demoLogin(){
+ document.getElementById('loginmsg').innerText='এটি শুধু Login UI Demo। বাস্তব লগইন এখনো সংযুক্ত হয়নি।';
+}
 const canvas=document.getElementById('board');
 const ctx=canvas.getContext('2d');
-const file=document.getElementById('file');
-let img=new Image();
-let loaded=false;
-let striker=null,target=null;
-
-file.addEventListener('change',e=>{
- const f=e.target.files[0];
- if(!f)return;
- const url=URL.createObjectURL(f);
- img.onload=()=>{
-  canvas.width=img.naturalWidth;
-  canvas.height=img.naturalHeight;
-  loaded=true;
-  striker=null;target=null;
-  draw();
-  show('এখন Striker-এর মাঝখানে টাচ করো।');
-  URL.revokeObjectURL(url);
- };
- img.src=url;
-});
-
-function draw(){
- if(!loaded)return;
- ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.drawImage(img,0,0);
- if(striker)mark(striker,'#20e8a0','STRIKER');
- if(target)mark(target,'#ffcf36','TARGET');
- if(striker&&target){
-  ctx.beginPath();
-  ctx.moveTo(striker.x,striker.y);
-  ctx.lineTo(target.x,target.y);
-  ctx.strokeStyle='#20e8a0';
-  ctx.lineWidth=Math.max(3,canvas.width/250);
-  ctx.setLineDash([12,8]);
-  ctx.stroke();
-  ctx.setLineDash([]);
- }
-}
-function mark(p,color,label){
- ctx.beginPath();
- ctx.arc(p.x,p.y,canvas.width/65,0,Math.PI*2);
- ctx.strokeStyle=color;
- ctx.lineWidth=Math.max(3,canvas.width/250);
- ctx.stroke();
- ctx.fillStyle=color;
- ctx.font='bold '+Math.max(14,canvas.width/45)+'px Arial';
- ctx.fillText(label,p.x+canvas.width/45,p.y-canvas.width/45);
-}
+let drawing=false;
 canvas.addEventListener('pointerdown',e=>{
- if(!loaded){show('আগে স্ক্রিনশট আপলোড করো।');return;}
- const r=canvas.getBoundingClientRect();
- const p={
-  x:(e.clientX-r.left)*canvas.width/r.width,
-  y:(e.clientY-r.top)*canvas.height/r.height
- };
- if(!striker){
-  striker=p;
-  show('Striker নির্বাচন হয়েছে। এবার Target Coin-এ টাচ করো।');
- }else if(!target){
-  target=p;
-  calculate();
- }else{
-  striker=p;target=null;
-  show('নতুন Striker নির্বাচন হয়েছে। এবার Target Coin নির্বাচন করো।');
- }
- draw();
+ drawing=true;canvas.setPointerCapture(e.pointerId);
+ ctx.beginPath();ctx.moveTo(e.offsetX*600/canvas.clientWidth,e.offsetY*400/canvas.clientHeight);
 });
-function calculate(){
- const dx=target.x-striker.x;
- const dy=target.y-striker.y;
- const angle=Math.atan2(-dy,dx)*180/Math.PI;
- const a=(angle+360)%360;
- let dir;
- if(a<22.5||a>=337.5)dir='ডান দিকে';
- else if(a<67.5)dir='উপর-ডান দিকে';
- else if(a<112.5)dir='উপরের দিকে';
- else if(a<157.5)dir='উপর-বাম দিকে';
- else if(a<202.5)dir='বাম দিকে';
- else if(a<247.5)dir='নিচ-বাম দিকে';
- else if(a<292.5)dir='নিচের দিকে';
- else dir='নিচ-ডান দিকে';
- document.getElementById('angle').innerText='Angle: '+a.toFixed(1)+'°';
- document.getElementById('direction').innerText='Direction: '+dir;
- show('দুটি পয়েন্ট নির্বাচন হয়েছে। সবুজ লাইনটি তাদের সংযোগ দেখাচ্ছে।');
-}
-function show(t){document.getElementById('result').innerText=t;}
-function resetPoints(){
- striker=null;target=null;draw();
- document.getElementById('angle').innerText='Angle: --';
- document.getElementById('direction').innerText='Direction: --';
- show('আবার Striker এবং Target নির্বাচন করো।');
-}
-function clearAll(){
- loaded=false;striker=null;target=null;
- ctx.clearRect(0,0,canvas.width,canvas.height);
- file.value='';
- resetPoints();
- show('নতুন স্ক্রিনশট আপলোড করো।');
-}
+canvas.addEventListener('pointermove',e=>{
+ if(!drawing)return;
+ ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='#152b50';
+ ctx.lineTo(e.offsetX*600/canvas.clientWidth,e.offsetY*400/canvas.clientHeight);
+ ctx.stroke();
+});
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+function clearBoard(){ctx.clearRect(0,0,600,400)}
 </script>
 </body>
 </html>
